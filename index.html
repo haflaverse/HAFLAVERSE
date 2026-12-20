@@ -105,9 +105,9 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px;white-space:nowrap}
 </style>
 <div class="stats">
   <div class="wrap">
-    <div><b>32</b><span>pesanan dalam sebulan pertama</span></div>
+    <div><b>39</b><span>pesanan sejauh ini</span></div>
     <div><b>18</b><span>PPT sudah dibuat</span></div>
-    <div><b>5</b><span>layanan untuk mahasiswa</span></div>
+    <div><b>6</b><span>layanan untuk mahasiswa</span></div>
     <div><b>100%</b><span>bahasa Indonesia, rapi dan jelas</span></div>
   </div>
 </div>
@@ -148,7 +148,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px;white-space:nowrap}
 <style>
 #layanan{background:var(--mint)}
 .grid3{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;margin-top:40px}
-.grid3 .svc{grid-column:span 2}.grid3 .svc:nth-child(n+4){grid-column:span 3}
+.grid3 .svc{grid-column:span 2}
 .svc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column}
 .svc .ic{width:52px;height:52px;border-radius:14px;background:var(--g);display:grid;place-items:center;margin-bottom:18px}
 .svc .ic svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.7}
@@ -156,13 +156,13 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px;white-space:nowrap}
 .svc ul{margin:0 0 20px;padding-left:18px;font-size:15px}
 .svc .price{margin-top:auto;font-size:14px;color:var(--mute)}
 .svc .price b{display:block;font:600 28px "Cormorant Garamond",serif;color:var(--goldk)}
-@media(max-width:960px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3 .svc,.grid3 .svc:nth-child(n+4){grid-column:auto}.grid3 .svc:last-child{grid-column:1/-1}}
-@media(max-width:620px){.grid3{grid-template-columns:1fr}.grid3 .svc:last-child{grid-column:auto}}
+@media(max-width:960px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3 .svc{grid-column:auto}}
+@media(max-width:620px){.grid3{grid-template-columns:1fr}}
 </style>
 <section id="layanan">
   <div class="wrap">
     <h2>Apa saja yang ada di Haflaverse</h2>
-    <p class="lead">Empat jenis materi belajar dan satu layanan jasa. Semua bisa dipesan langsung lewat WhatsApp.</p>
+    <p class="lead">Empat jenis materi belajar, jasa PPT, dan jasa pelayanan lain sesuai kebutuhanmu. Semua bisa dipesan langsung lewat WhatsApp.</p>
     <div class="grid3" id="svc"></div>
   </div>
 </section>
@@ -213,7 +213,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px;white-space:nowrap}
 .grp{font:500 13.5px Lexend,sans-serif;color:var(--goldk);margin:22px 0 10px}.grp:first-of-type{margin-top:4px}
 .payq{display:flex;gap:18px;align-items:center;background:var(--mint);border-radius:18px;padding:14px;margin-bottom:16px}.payq img{width:190px;border-radius:10px;flex:none}.payq p{margin:0;font-size:14.5px;color:var(--mute)}
 @media(max-width:520px){.payq{flex-direction:column;align-items:stretch}.payq img{width:100%;max-width:260px;align-self:center}}
-.wiz input[type=email]{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:0 14px;font:16px Lexend,sans-serif}
+.wiz input[type=email],.wiz input[type=text]{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:0 14px;font:16px Lexend,sans-serif}
 .wiz textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:12px 14px;font:16px/1.5 Lexend,sans-serif;resize:vertical}
 .wiz label{display:block;font-weight:500;margin-bottom:8px}
 .sum{background:var(--g);color:#fff;border:0;position:sticky;top:84px}
@@ -267,7 +267,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px;white-space:nowrap}
     <div class="steps">
       <div><b>Pilih di katalog</b><span>Tentukan jenis materi, blok, dan skenario atau detail PPT-nya.</span></div>
       <div><b>Bayar lewat QRIS</b><span>Scan QRIS di bawah. Kalau harga belum pasti, boleh bayar setelah konfirmasi.</span></div>
-      <div><b>Kirim pesan WhatsApp</b><span>Pesan otomatis berisi pilihanmu, email untuk akses Drive, dan status bayar.</span></div>
+      <div><b>Kirim pesan WhatsApp</b><span>Pesan otomatis berisi nama panggilan, pilihanmu, email untuk akses Drive, dan status bayar.</span></div>
       <div><b>Terima materimu</b><span>File dikirim lewat WhatsApp atau tautan Google Drive.</span></div>
     </div>
     <div class="qris" id="qris">
@@ -339,6 +339,7 @@ const icons = {
   medik:'<svg viewBox="0 0 24 24"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/></svg>',
   ub:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 2 2 4-4M8 15h8"/></svg>',
   paket:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4M7 9h6M7 12h10"/></svg>',
+  lain:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>',
   ppt:'<svg viewBox="0 0 24 24"><path d="M3 4h18v12H3z"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/></svg>'
 };
 
@@ -348,7 +349,8 @@ const services = [
   {k:"praktikum", t:"Responsi", d:"Materi praktikum yang dirangkum jadi web belajar untuk persiapan responsi.", f:["Materi per topik praktikum","Kuis dan flashcard","Latihan soal responsi"], p:"Tanya harga", ps:"lewat WhatsApp"},
   {k:"medik", t:"OSCE", d:"Persiapan OSCE per kasus klinis dan per prosedur, lengkap dengan alur dan langkah pemeriksaan.", f:["Sistem tebak diagnosis","Flowchart dan matriks","Langkah prosedur interaktif"], p:"Tanya harga", ps:"lewat WhatsApp"},
   {k:"ub", t:"Persiapan UB dan MEQ", d:"Bank soal ujian blok beserta kunci dan pembahasan, plus latihan MEQ.", f:["Bank soal dengan pembahasan","Simulasi ujian","Latihan Modified Essay Question"], p:"Tanya harga", ps:"lewat WhatsApp"},
-  {k:"ppt", t:"Jasa PPT", d:"Butuh slide untuk penugasan atau sempro? Kirim bahannya, sisanya biar Haflaverse yang urus.", f:["Desain rapi dan konsisten","Revisi kecil tanpa biaya","Bisa kejar tenggat"], p:"mulai Rp15.000", ps:"per PPT"}
+  {k:"ppt", t:"Jasa PPT", d:"Butuh slide untuk penugasan atau sempro? Kirim bahannya, sisanya biar Haflaverse yang urus.", f:["Desain rapi dan konsisten","Revisi kecil tanpa biaya","Bisa kejar tenggat"], p:"mulai Rp15.000", ps:"per PPT"},
+  {k:"lain", t:"Jasa Pelayanan Lain", d:"Butuh bantuan di luar katalog? Ceritakan kebutuhanmu, nanti dibantu sebisa mungkin.", f:["Artikel review dan rangkuman jurnal","Desain poster atau infografis","Tugas akademik lain sesuai permintaan"], p:"Tanya harga", ps:"sesuai kebutuhan"}
 ];
 document.getElementById("svc").innerHTML = services.map(s => `
   <article class="svc">
@@ -417,13 +419,18 @@ const flows = {
       {v:"Lainnya", s:"Artikel review atau tugas lain"}]},
     {k:"Jenis tugas", q:"Tugas apa yang mau dibuat?", req:1, when:p => p.Paket === "Lainnya", text:"Tulis jenis tugasnya, misal artikel review, PPT journal reading, atau presentasi lain yang tidak ada di pilihan."},
     {k:"Detail", q:"Topik dan tenggatnya?", text:"Tulis topik, perkiraan jumlah slide atau halaman, dan tenggat waktunya."}
+  ]},
+  "Jasa Pelayanan Lain": {d:"Kebutuhan lain di luar katalog", from:"Tanya harga", steps:[
+    {k:"Jenis layanan", q:"Butuh bantuan apa?", req:1, text:"Tulis jenis layanannya, misal artikel review, rangkuman jurnal, desain poster, atau tugas lain."},
+    {k:"Detail", q:"Detail dan tenggatnya?", text:"Ceritakan topik, ketentuan tugas, dan tenggat waktunya supaya bisa dihitung harganya."}
   ]}
 };
 const PAY = {k:"Pembayaran", q:"Sudah bayar?", pay:1, big:1, o:[
   {v:"Sudah bayar via QRIS", s:"Bukti bayar saya kirim di chat"},
   {v:"Belum bayar", s:"Bayar setelah harga dikonfirmasi"}]};
+const NAME = {k:"Nama", q:"Nama panggilanmu siapa?", req:1, short:1, text:"Biar gampang disapa waktu chat di WhatsApp."};
 const EMAIL = {k:"Email", q:"Email Google kamu?", req:1, email:1, text:"Materi dikirim lewat Google Drive, jadi pakai email Gmail yang aktif supaya aksesnya bisa langsung dibagikan."};
-const steps = () => [...flows[st.cat].steps.filter(s => !s.when || s.when(st.pick)), EMAIL, PAY];
+const steps = () => [...flows[st.cat].steps.filter(s => !s.when || s.when(st.pick)), NAME, EMAIL, PAY];
 const rp = n => "Rp" + n.toLocaleString("id-ID");
 let st = {cat:null, pick:{}, i:0};
 const stepEl = document.getElementById("step"), sumList = document.getElementById("sumList"),
@@ -447,7 +454,7 @@ function render(){
         <button class="opt" type="button" data-go="-1" style="max-width:260px"><b>Pesan yang lain</b><small>Kembali ke semua kategori</small></button>`;
     } else if (s.text){
       stepEl.innerHTML = crumbs() + `<h3>${esc(s.q)}</h3><p class="hint">${esc(s.text)}</p>
-        <label for="note">${esc(s.k)}${s.req ? "" : " (opsional)"}</label>${s.email ? `<input id="note" type="email" inputmode="email" autocomplete="email" placeholder="nama@gmail.com" value="${esc(st.pick[s.k] || "")}">` : `<textarea id="note">${esc(st.pick[s.k] || "")}</textarea>`}<p id="noteErr" class="hint" style="color:#c0392b;margin:8px 0 0" hidden>${s.email ? "Tulis alamat email yang valid, misal nama@gmail.com." : "Kolom ini perlu diisi dulu."}</p>
+        <label for="note">${esc(s.k)}${s.req ? "" : " (opsional)"}</label>${s.short ? `<input id="note" type="text" autocomplete="nickname" placeholder="Misal Fira" maxlength="40" value="${esc(st.pick[s.k] || "")}">` : s.email ? `<input id="note" type="email" inputmode="email" autocomplete="email" placeholder="nama@gmail.com" value="${esc(st.pick[s.k] || "")}">` : `<textarea id="note">${esc(st.pick[s.k] || "")}</textarea>`}<p id="noteErr" class="hint" style="color:#c0392b;margin:8px 0 0" hidden>${s.email ? "Tulis alamat email yang valid, misal nama@gmail.com." : "Kolom ini perlu diisi dulu."}</p>
         <div style="margin-top:16px"><button class="btn" type="button" id="noteOk" style="background:var(--g);color:#fff">Lanjut</button></div>`;
     } else {
       stepEl.innerHTML = crumbs() + `<h3>${esc(s.q)}</h3><p class="hint">Langkah ${st.i + 1} dari ${all.length}</p>
@@ -467,8 +474,8 @@ function summary(){
   const done = st.i >= all.length;
   lock(!done);
   if (done){
-    const lines = all.filter(s => st.pick[s.k]).map(s => `${s.k}: ${st.pick[s.k]}`);
-    sumBtn.href = wa(`Halo Haflaverse, saya mau pesan ${st.cat}.\n${lines.join("\n")}`);
+    const lines = all.filter(s => st.pick[s.k] && s.k !== "Nama").map(s => `${s.k}: ${st.pick[s.k]}`);
+    sumBtn.href = wa(`Halo Haflaverse, saya ${st.pick.Nama}, mau pesan ${st.cat}.\n${lines.join("\n")}`);
   }
 }
 function lock(on){ sumBtn.setAttribute("aria-disabled", on); sumNote.textContent = on ? "Lengkapi pilihan di sebelah kiri dulu." : "Pesan akan terbuka di WhatsApp dengan pilihanmu sudah terisi."; }
@@ -482,6 +489,8 @@ stepEl.addEventListener("click", e => {
   render();
   if (innerWidth < 900) document.getElementById("katalog").scrollIntoView({block:"start"});
 });
+stepEl.addEventListener("input", () => { const x = document.getElementById("noteErr"); if (x) x.hidden = true; });
+stepEl.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("input#note")){ e.preventDefault(); document.getElementById("noteOk").click(); } });
 document.getElementById("tiers").addEventListener("click", e => {
   const b = e.target.closest("[data-paket]"); if (!b) return;
   st = {cat:"Jasa PPT", pick:{Paket:b.dataset.paket}, i:1}; render();
@@ -490,7 +499,7 @@ document.getElementById("tiers").addEventListener("click", e => {
 window.claude?.hot?.snapshot?.(() => st);
 const boot = d => { if (d && d.cat && flows[d.cat]) st = d; render(); };
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
-addEventListener("claude:export", e => e.detail.setRows("#step", Object.entries(flows).map(([c, f]) => ({Kategori:c, Keterangan:f.d, Harga:f.from, Pilihan:f.steps.map(s => s.k).concat("Email", "Pembayaran").join(", ")}))));
+addEventListener("claude:export", e => e.detail.setRows("#step", Object.entries(flows).map(([c, f]) => ({Kategori:c, Keterangan:f.d, Harga:f.from, Pilihan:f.steps.map(s => s.k).concat("Nama", "Email", "Pembayaran").join(", ")}))));
 
 const faqs = [
   ["Materinya dikirim dalam bentuk apa?","Materi tutorial dikirim sebagai file web (HTML) yang bisa dibuka di HP atau laptop, plus versi Google Docs. Materi lain menyesuaikan, biasanya web interaktif atau file PPT."],
