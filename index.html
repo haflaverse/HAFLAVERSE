@@ -208,6 +208,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px;white-space:nowrap}
 .opt b{display:block;font:600 21px/1.15 "Cormorant Garamond",serif;margin-bottom:4px}
 .opt small{color:var(--mute);font-size:13px;display:block}
 .opt .pr{color:var(--goldk);font-weight:500;font-size:13.5px;margin-top:6px;display:block}
+.grp{font:500 13.5px Lexend,sans-serif;color:var(--goldk);margin:22px 0 10px}.grp:first-of-type{margin-top:4px}
 .wiz textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:12px 14px;font:16px/1.5 Lexend,sans-serif;resize:vertical}
 .wiz label{display:block;font-weight:500;margin-bottom:8px}
 .sum{background:var(--g);color:#fff;border:0;position:sticky;top:84px}
@@ -355,7 +356,13 @@ document.getElementById("tiers").innerHTML = tiers.map(t => `
   </div>`).join("");
 
 // Katalog bertahap. Ubah daftar blok, skenario, atau harga di sini.
-const BLOK = ["Blok 3.1","Blok 3.2","Blok 3.3","Blok 3.4","Blok 3.5","Blok 3.6"].map(b => ({v:b}));
+const BLOK_RAW = {
+  "Tahun 1": ["1.1 Introduksi","1.2 Muskuloskeletal","1.3 Neurosensori","1.4 Kardiorespi","1.5 Digesti dan Uro","1.6 Endokrin Reproduksi"],
+  "Tahun 2": ["2.1 Sistem Imun dan Pertahanan Tubuh","2.2 Patologi Penyakit","2.3 Penelitian Kesehatan","2.4 Profesionalisme Kedokteran"],
+  "Tahun 3": ["3.1 Penyakit Sistem Hematologi dan Imunitas","3.2 Penyakit Kardio Respi","3.3 Penyakit Sistem Indera","3.4 Penyakit Kulit dan Muskulo","3.5 Penyakit Digesti dan Endokrin Metabolik","3.6 Neuropsikiatri","3.7 Penyakit Urogenital","3.8 Penyakit Reproduksi dan Kesehatan Anak","3.9 Elektif"],
+  "Tahun 4": ["4.1 Kegawatdaruratan","4.2 Forensik Medikolegal","4.3 Kesmas","4.4 Kedokteran Haji"]
+};
+const BLOK = Object.entries(BLOK_RAW).flatMap(([g, list]) => list.map(x => { const [n, ...r] = x.split(" "); return {g, l:"Blok " + n, s:r.join(" "), v:"Blok " + x}; }));
 const SK = [1,2,3,4,5,6].map(n => ({v:"Skenario " + n}));
 const flows = {
   "Tutorial": {d:"Jawaban pertanyaan tutorial, matriks, dan Google Docs", from:"mulai Rp7.000", steps:[
@@ -402,6 +409,7 @@ function crumbs(){
   f.steps.slice(0, st.i).forEach((s, j) => { if (st.pick[s.k]) parts.push(`<span class="sep">/</span><button type="button" data-go="${j}">${esc(st.pick[s.k])}</button>`); });
   return `<div class="crumbs">${parts.join("")}</div>`;
 }
+function groups(o){ const m = new Map(); o.forEach(x => { const g = x.g || ""; if (!m.has(g)) m.set(g, []); m.get(g).push(x); }); return [...m]; }
 function render(){
   if (!st.cat){
     stepEl.innerHTML = `<h3>Mau pesan apa?</h3><p class="hint">Pilih salah satu jenis materi atau layanan.</p>
@@ -417,7 +425,7 @@ function render(){
         <div style="margin-top:16px"><button class="btn" type="button" id="noteOk" style="background:var(--g);color:#fff">Lanjut</button></div>`;
     } else {
       stepEl.innerHTML = crumbs() + `<h3>${esc(s.q)}</h3><p class="hint">Langkah ${st.i + 1} dari ${f.steps.length}</p>
-        <div class="opts${s.big ? " big" : ""}">${s.o.map(o => `<button class="opt" type="button" data-v="${esc(o.v)}"><b>${esc(o.v)}</b>${o.s ? `<small>${esc(o.s)}</small>` : ""}${o.p ? `<span class="pr">${o.from ? "mulai " : ""}${rp(o.p)}</span>` : ""}</button>`).join("")}</div>`;
+        ${groups(s.o).map(([g, list]) => `${g ? `<h4 class="grp">${esc(g)}</h4>` : ""}<div class="opts${s.big || g ? " big" : ""}">${list.map(o => `<button class="opt" type="button" data-v="${esc(o.v)}"><b>${esc(o.l || o.v)}</b>${o.s ? `<small>${esc(o.s)}</small>` : ""}${o.p ? `<span class="pr">${o.from ? "mulai " : ""}${rp(o.p)}</span>` : ""}</button>`).join("")}</div>`).join("")}`;
     }
   }
   summary();
