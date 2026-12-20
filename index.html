@@ -213,6 +213,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px;white-space:nowrap}
 .grp{font:500 13.5px Lexend,sans-serif;color:var(--goldk);margin:22px 0 10px}.grp:first-of-type{margin-top:4px}
 .payq{display:flex;gap:18px;align-items:center;background:var(--mint);border-radius:18px;padding:14px;margin-bottom:16px}.payq img{width:190px;border-radius:10px;flex:none}.payq p{margin:0;font-size:14.5px;color:var(--mute)}
 @media(max-width:520px){.payq{flex-direction:column;align-items:stretch}.payq img{width:100%;max-width:260px;align-self:center}}
+.wiz input[type=email]{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:0 14px;font:16px Lexend,sans-serif}
 .wiz textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:12px 14px;font:16px/1.5 Lexend,sans-serif;resize:vertical}
 .wiz label{display:block;font-weight:500;margin-bottom:8px}
 .sum{background:var(--g);color:#fff;border:0;position:sticky;top:84px}
@@ -266,7 +267,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px;white-space:nowrap}
     <div class="steps">
       <div><b>Pilih di katalog</b><span>Tentukan jenis materi, blok, dan skenario atau detail PPT-nya.</span></div>
       <div><b>Bayar lewat QRIS</b><span>Scan QRIS di bawah. Kalau harga belum pasti, boleh bayar setelah konfirmasi.</span></div>
-      <div><b>Kirim pesan WhatsApp</b><span>Pesan otomatis berisi pilihanmu dan status sudah bayar atau belum.</span></div>
+      <div><b>Kirim pesan WhatsApp</b><span>Pesan otomatis berisi pilihanmu, email untuk akses Drive, dan status bayar.</span></div>
       <div><b>Terima materimu</b><span>File dikirim lewat WhatsApp atau tautan Google Drive.</span></div>
     </div>
     <div class="qris" id="qris">
@@ -421,7 +422,8 @@ const flows = {
 const PAY = {k:"Pembayaran", q:"Sudah bayar?", pay:1, big:1, o:[
   {v:"Sudah bayar via QRIS", s:"Bukti bayar saya kirim di chat"},
   {v:"Belum bayar", s:"Bayar setelah harga dikonfirmasi"}]};
-const steps = () => [...flows[st.cat].steps.filter(s => !s.when || s.when(st.pick)), PAY];
+const EMAIL = {k:"Email", q:"Email Google kamu?", req:1, email:1, text:"Materi dikirim lewat Google Drive, jadi pakai email Gmail yang aktif supaya aksesnya bisa langsung dibagikan."};
+const steps = () => [...flows[st.cat].steps.filter(s => !s.when || s.when(st.pick)), EMAIL, PAY];
 const rp = n => "Rp" + n.toLocaleString("id-ID");
 let st = {cat:null, pick:{}, i:0};
 const stepEl = document.getElementById("step"), sumList = document.getElementById("sumList"),
@@ -445,7 +447,7 @@ function render(){
         <button class="opt" type="button" data-go="-1" style="max-width:260px"><b>Pesan yang lain</b><small>Kembali ke semua kategori</small></button>`;
     } else if (s.text){
       stepEl.innerHTML = crumbs() + `<h3>${esc(s.q)}</h3><p class="hint">${esc(s.text)}</p>
-        <label for="note">${esc(s.k)}${s.req ? "" : " (opsional)"}</label><textarea id="note">${esc(st.pick[s.k] || "")}</textarea><p id="noteErr" class="hint" style="color:#c0392b;margin:8px 0 0" hidden>Kolom ini perlu diisi dulu.</p>
+        <label for="note">${esc(s.k)}${s.req ? "" : " (opsional)"}</label>${s.email ? `<input id="note" type="email" inputmode="email" autocomplete="email" placeholder="nama@gmail.com" value="${esc(st.pick[s.k] || "")}">` : `<textarea id="note">${esc(st.pick[s.k] || "")}</textarea>`}<p id="noteErr" class="hint" style="color:#c0392b;margin:8px 0 0" hidden>${s.email ? "Tulis alamat email yang valid, misal nama@gmail.com." : "Kolom ini perlu diisi dulu."}</p>
         <div style="margin-top:16px"><button class="btn" type="button" id="noteOk" style="background:var(--g);color:#fff">Lanjut</button></div>`;
     } else {
       stepEl.innerHTML = crumbs() + `<h3>${esc(s.q)}</h3><p class="hint">Langkah ${st.i + 1} dari ${all.length}</p>
@@ -458,7 +460,7 @@ function render(){
 function summary(){
   if (!st.cat){ sumList.innerHTML = `<div><dt>Kategori</dt><dd>Belum dipilih</dd></div>`; sumPrice.textContent = "Pilih dulu"; lock(true); return; }
   const f = flows[st.cat], all = steps();
-  sumList.innerHTML = `<div><dt>Kategori</dt><dd>${esc(st.cat)}</dd></div>` + all.map(s => `<div><dt>${esc(s.k)}</dt><dd>${esc(st.pick[s.k] || (s.text ? "Opsional" : "Belum dipilih"))}</dd></div>`).join("");
+  sumList.innerHTML = `<div><dt>Kategori</dt><dd>${esc(st.cat)}</dd></div>` + all.map(s => `<div><dt>${esc(s.k)}</dt><dd>${esc(st.pick[s.k] || (s.text && !s.req ? "Opsional" : (s.text ? "Belum diisi" : "Belum dipilih")))}</dd></div>`).join("");
   let price = null, from = false;
   all.forEach(s => (s.o || []).forEach(o => { if (o.p && st.pick[s.k] === o.v){ price = o.p; from = !!o.from; } }));
   sumPrice.textContent = price ? (from ? "mulai " : "") + rp(price) : f.from;
@@ -475,7 +477,7 @@ stepEl.addEventListener("click", e => {
   if (b.dataset.cat){ st = {cat:b.dataset.cat, pick:{}, i:0}; }
   else if (b.dataset.go !== undefined){ const g = +b.dataset.go; if (g < 0) st = {cat:null, pick:{}, i:0}; else st.i = g; }
   else if (b.dataset.v){ st.pick[steps()[st.i].k] = b.dataset.v; st.i++; }
-  else if (b.id === "noteOk"){ const v = document.getElementById("note").value.trim(), cur = steps()[st.i]; if (cur.req && !v){ document.getElementById("noteErr").hidden = false; return; } if (v) st.pick[cur.k] = v; else delete st.pick[cur.k]; st.i++; }
+  else if (b.id === "noteOk"){ const v = document.getElementById("note").value.trim(), cur = steps()[st.i]; if ((cur.req && !v) || (cur.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))){ document.getElementById("noteErr").hidden = false; return; } if (v) st.pick[cur.k] = v; else delete st.pick[cur.k]; st.i++; }
   else return;
   render();
   if (innerWidth < 900) document.getElementById("katalog").scrollIntoView({block:"start"});
@@ -488,7 +490,7 @@ document.getElementById("tiers").addEventListener("click", e => {
 window.claude?.hot?.snapshot?.(() => st);
 const boot = d => { if (d && d.cat && flows[d.cat]) st = d; render(); };
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
-addEventListener("claude:export", e => e.detail.setRows("#step", Object.entries(flows).map(([c, f]) => ({Kategori:c, Keterangan:f.d, Harga:f.from, Pilihan:f.steps.map(s => s.k).concat("Pembayaran").join(", ")}))));
+addEventListener("claude:export", e => e.detail.setRows("#step", Object.entries(flows).map(([c, f]) => ({Kategori:c, Keterangan:f.d, Harga:f.from, Pilihan:f.steps.map(s => s.k).concat("Email", "Pembayaran").join(", ")}))));
 
 const faqs = [
   ["Materinya dikirim dalam bentuk apa?","Materi tutorial dikirim sebagai file web (HTML) yang bisa dibuka di HP atau laptop, plus versi Google Docs. Materi lain menyesuaikan, biasanya web interaktif atau file PPT."],
