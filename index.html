@@ -193,36 +193,49 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px;white-space:nowrap}
 </section>
 
 <style>
-.cat-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 26px;align-items:center}
-.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:400 14.5px Lexend,sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
-.search{flex:1 1 240px;max-width:340px;margin-left:auto;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 18px;font:16px Lexend,sans-serif}
-.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
-.item{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:8px}
-.item .tag{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px}
-.item .tag span{background:var(--mint);color:var(--ink);padding:3px 10px;border-radius:999px}
-.item .tag span:first-child{background:var(--g);color:#fff}
-.item h3{font-size:23px;margin:4px 0 0}
-.item p{margin:0;color:var(--mute);font-size:14.5px}
-.item .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
-.item .row b{font-weight:500;color:var(--goldk)}
-.item .row .btn{min-height:40px;padding:0 16px;font-size:14px;background:var(--g);color:#fff}
-.empty{color:var(--mute);padding:30px 0}
+.wiz{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;margin-top:36px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;color:var(--mute);margin-bottom:14px}
+.crumbs button{background:none;border:0;padding:6px 4px;color:var(--goldk);font:500 13.5px Lexend,sans-serif;cursor:pointer;min-height:32px}
+.crumbs span.sep{opacity:.5}
+.wiz h3{font-size:28px;margin-bottom:6px}
+.wiz .hint{color:var(--mute);font-size:15px;margin:0 0 20px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
+.opts.big{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.opt{min-height:56px;text-align:start;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:14px 16px;font:400 15px Lexend,sans-serif;cursor:pointer;transition:border-color .15s,transform .15s}
+.opt:hover{border-color:var(--g2);transform:translateY(-2px)}
+.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt b{display:block;font:600 21px/1.15 "Cormorant Garamond",serif;margin-bottom:4px}
+.opt small{color:var(--mute);font-size:13px;display:block}
+.opt .pr{color:var(--goldk);font-weight:500;font-size:13.5px;margin-top:6px;display:block}
+.wiz textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:12px 14px;font:16px/1.5 Lexend,sans-serif;resize:vertical}
+.wiz label{display:block;font-weight:500;margin-bottom:8px}
+.sum{background:var(--g);color:#fff;border:0;position:sticky;top:84px}
+.sum h3{font-size:26px}
+.sum dl{margin:0 0 18px;display:grid;gap:10px}
+.sum dl div{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid #ffffff1f;padding-bottom:10px;font-size:15px}
+.sum dt{color:#a9c7b6}.sum dd{margin:0;text-align:end;font-weight:500}
+.sum .tot{font:600 34px/1 "Cormorant Garamond",serif;color:var(--gold);margin:4px 0 18px}
+.sum .btn{width:100%;justify-content:center}
+.sum .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.sum p{color:#a9c7b6;font-size:13.5px;margin:12px 0 0}
+@media(max-width:900px){.wiz{grid-template-columns:1fr}.sum{position:static}}
 </style>
 <section id="katalog">
   <div class="wrap">
-    <div class="cat-head">
-      <div>
-        <h2>Katalog materi</h2>
-        <p class="lead" style="margin:0">Tutorial, responsi, OSCE, persiapan UB dan MEQ, sampai jasa PPT. Setiap materi tutorial berisi web interaktif, matriks penyakit, dan versi Google Docs.</p>
-      </div>
+    <h2>Katalog materi</h2>
+    <p class="lead" style="margin:0">Pilih jenis materi, lalu blok dan skenarionya. Pesan WhatsApp akan terisi otomatis sesuai pilihanmu.</p>
+    <div class="wiz">
+      <div class="panel" id="step" aria-live="polite"></div>
+      <aside class="panel sum">
+        <h3>Pesananmu</h3>
+        <dl id="sumList"></dl>
+        <div style="font-size:13.5px;color:#a9c7b6">Perkiraan harga</div>
+        <div class="tot" id="sumPrice">Pilih dulu</div>
+        <a class="btn gold" id="sumBtn" href="#" aria-disabled="true">Pesan via WhatsApp</a>
+        <p id="sumNote">Lengkapi pilihan di sebelah kiri dulu.</p>
+      </aside>
     </div>
-    <div class="tools">
-      <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
-      <input class="search" id="q" type="search" placeholder="Cari topik, misal tiroid" aria-label="Cari materi">
-    </div>
-    <div class="items" id="items"></div>
   </div>
 </section>
 
@@ -341,49 +354,103 @@ document.getElementById("tiers").innerHTML = tiers.map(t => `
     <a class="btn gold" href="${wa(`Halo Haflaverse, saya mau pesan PPT paket ${t.n}. Topiknya: `)}">Pesan paket ini</a>
   </div>`).join("");
 
-// Katalog. Tambahkan materi baru di sini. Isi "link" kalau mau ada tombol "Buka" ke web materinya.
-const items = [
-  {c:"Tutorial", b:"Blok 3.6", t:"Skenario 1, 2, dan 3", d:"Materi blok terbaru, tersedia per skenario. Bisa juga pakai LO dari kelompokmu sendiri.", p:"mulai Rp7.000"},
-  {c:"Tutorial", b:"Blok 3.5", t:"Benjolan di Leher", d:"Skenario 6. Hipertiroid dan hipotiroid, lengkap dengan matriks penyakit.", p:"mulai Rp7.000"},
-  {c:"Tutorial", b:"Blok 3.5", t:"Mata dan Tubuh yang Menguning", d:"Skenario 3. Sistem hepatobilier, 11 pertanyaan tutorial dan matriks.", p:"mulai Rp7.000"},
-  {c:"Tutorial", b:"Blok 3.4", t:"Trauma pada Tulang", d:"Skenario 5. Fraktur cruris dan dislokasi hip, 11 pertanyaan tutorial.", p:"mulai Rp7.000"},
-  {c:"Tutorial", b:"Blok 3.4", t:"Cedera Jaringan Lunak", d:"Skenario 4. 11 pertanyaan tutorial dalam web interaktif.", p:"mulai Rp7.000"},
-  {c:"Tutorial", b:"Blok 3.3", t:"Oftalmologi", d:"Materi tutorial, CBL, dan kuis blok mata.", p:"mulai Rp7.000"},
-  {c:"Responsi", b:"Per blok", t:"Materi responsi praktikum", d:"Rangkuman materi praktikum dengan kuis, flashcard, dan latihan soal responsi.", p:"Tanya harga"},
-  {c:"OSCE", b:"Per kasus", t:"OSCE kasus klinis", d:"Anamnesis sampai diagnosis dengan sistem tebak diagnosis, flowchart, dan matriks.", p:"Tanya harga"},
-  {c:"OSCE", b:"Per prosedur", t:"OSCE prosedural", d:"Langkah pemeriksaan atau prosedur dengan animasi interaktif.", p:"Tanya harga"},
-  {c:"Persiapan UB dan MEQ", b:"Per blok", t:"Bank soal UB", d:"Soal ujian blok dengan kunci dan pembahasan, materi ringkas, simulasi, dan flashcard.", p:"Tanya harga"},
-  {c:"Persiapan UB dan MEQ", b:"Per blok", t:"Latihan MEQ", d:"Latihan Modified Essay Question bertahap sesuai format ujian.", p:"Tanya harga"},
-  {c:"Jasa PPT", b:"Ringkas", t:"PPT tugas singkat", d:"Penugasan AIPKI atau tugas singkat, slide sederhana dan bersih.", p:"Rp15.000"},
-  {c:"Jasa PPT", b:"Penugasan Blok", t:"PPT penugasan blok", d:"Paling sering dipesan. Desain penuh dengan diagram, siap presentasi.", p:"Rp25.000"},
-  {c:"Jasa PPT", b:"Seminar Proposal", t:"PPT sempro atau KTI", d:"Alur metode dan hasil yang jelas, lengkap dengan tabel dan bagan.", p:"mulai Rp75.000"}
-];
-const cats = ["Semua","Tutorial","Responsi","OSCE","Persiapan UB dan MEQ","Jasa PPT"];
-let cat = "Semua";
-const chips = document.getElementById("chips"), q = document.getElementById("q"), box = document.getElementById("items");
-chips.innerHTML = cats.map(c => `<button class="chip" type="button" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
-function draw(){
-  const s = q.value.trim().toLowerCase();
-  const list = items.filter(i => (cat === "Semua" || i.c === cat) && (!s || (i.t + i.d + i.b + i.c).toLowerCase().includes(s)));
-  box.innerHTML = list.length ? list.map(i => `
-    <article class="item">
-      <div class="tag"><span>${esc(i.c)}</span><span>${esc(i.b)}</span></div>
-      <h3>${esc(i.t)}</h3>
-      <p>${esc(i.d)}</p>
-      <div class="row"><b>${esc(i.p)}</b>
-        ${i.link ? `<a class="btn" href="${esc(i.link)}">Buka</a>` : `<a class="btn" href="${wa(`Halo Haflaverse, saya mau pesan ${i.c} (${i.b}): ${i.t}.`)}">Pesan</a>`}
-      </div>
-    </article>`).join("") : `<p class="empty">Belum ada materi yang cocok. Coba kata lain, atau tanyakan lewat WhatsApp.</p>`;
+// Katalog bertahap. Ubah daftar blok, skenario, atau harga di sini.
+const BLOK = ["Blok 3.1","Blok 3.2","Blok 3.3","Blok 3.4","Blok 3.5","Blok 3.6"].map(b => ({v:b}));
+const SK = [1,2,3,4,5,6].map(n => ({v:"Skenario " + n}));
+const flows = {
+  "Tutorial": {d:"Jawaban pertanyaan tutorial, matriks, dan Google Docs", from:"mulai Rp7.000", steps:[
+    {k:"Blok", q:"Tutorial blok berapa?", o:BLOK},
+    {k:"Skenario", q:"Skenario berapa?", o:SK},
+    {k:"LO", q:"Pakai LO yang mana?", big:1, o:[
+      {v:"LO Haflaverse", s:"Disusun dari sumber tutorial", p:7000},
+      {v:"LO sendiri", s:"Dijawab sesuai LO kelompokmu", p:10000}]}
+  ]},
+  "Responsi": {d:"Materi praktikum untuk persiapan responsi", from:"Tanya harga", steps:[
+    {k:"Blok", q:"Responsi blok berapa?", o:BLOK},
+    {k:"Topik", q:"Praktikum apa?", text:"Tulis nama praktikum atau topiknya, misal histologi tiroid. Boleh dikosongkan kalau mau semua."}
+  ]},
+  "OSCE": {d:"Persiapan OSCE per kasus atau per prosedur", from:"Tanya harga", steps:[
+    {k:"Blok", q:"OSCE blok berapa?", o:BLOK},
+    {k:"Jenis", q:"Jenis OSCE yang mana?", big:1, o:[
+      {v:"Kasus klinis", s:"Anamnesis sampai diagnosis, flowchart, matriks"},
+      {v:"Prosedural", s:"Langkah pemeriksaan atau prosedur interaktif"},
+      {v:"Keduanya", s:"Kasus klinis dan prosedural sekaligus"}]}
+  ]},
+  "UB dan MEQ": {d:"Bank soal ujian blok dan latihan MEQ", from:"Tanya harga", steps:[
+    {k:"Blok", q:"Persiapan UB blok berapa?", o:BLOK},
+    {k:"Jenis", q:"Mau yang mana?", big:1, o:[
+      {v:"Bank soal UB", s:"Soal dengan kunci dan pembahasan"},
+      {v:"Latihan MEQ", s:"Modified Essay Question bertahap"},
+      {v:"UB dan MEQ", s:"Paket lengkap keduanya"}]}
+  ]},
+  "Jasa PPT": {d:"Slide rapi untuk penugasan sampai sempro", from:"mulai Rp15.000", steps:[
+    {k:"Paket", q:"Pilih paket PPT", big:1, o:[
+      {v:"Ringkas", s:"Penugasan AIPKI atau tugas singkat", p:15000},
+      {v:"Penugasan Blok", s:"Paling sering dipesan", p:25000},
+      {v:"Seminar Proposal", s:"Sempro atau KTI", p:75000, from:1}]},
+    {k:"Detail", q:"Topik dan tenggatnya?", text:"Tulis topik PPT, perkiraan jumlah slide, dan tenggat waktunya."}
+  ]}
+};
+const rp = n => "Rp" + n.toLocaleString("id-ID");
+let st = {cat:null, pick:{}, i:0};
+const stepEl = document.getElementById("step"), sumList = document.getElementById("sumList"),
+  sumPrice = document.getElementById("sumPrice"), sumBtn = document.getElementById("sumBtn"), sumNote = document.getElementById("sumNote");
+
+function crumbs(){
+  if (!st.cat) return "";
+  const f = flows[st.cat], parts = [`<button type="button" data-go="-1">Semua kategori</button>`, `<span class="sep">/</span>`, `<button type="button" data-go="0">${esc(st.cat)}</button>`];
+  f.steps.slice(0, st.i).forEach((s, j) => { if (st.pick[s.k]) parts.push(`<span class="sep">/</span><button type="button" data-go="${j}">${esc(st.pick[s.k])}</button>`); });
+  return `<div class="crumbs">${parts.join("")}</div>`;
 }
-chips.addEventListener("click", e => {
-  const b = e.target.closest(".chip"); if (!b) return;
-  cat = b.dataset.c;
-  chips.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b));
-  draw();
+function render(){
+  if (!st.cat){
+    stepEl.innerHTML = `<h3>Mau pesan apa?</h3><p class="hint">Pilih salah satu jenis materi atau layanan.</p>
+      <div class="opts big">${Object.entries(flows).map(([c, f]) => `<button class="opt" type="button" data-cat="${esc(c)}"><b>${esc(c)}</b><small>${esc(f.d)}</small><span class="pr">${esc(f.from)}</span></button>`).join("")}</div>`;
+  } else {
+    const f = flows[st.cat], s = f.steps[st.i];
+    if (!s){
+      stepEl.innerHTML = crumbs() + `<h3>Pilihan lengkap</h3><p class="hint">Cek ringkasan pesananmu, lalu tekan tombol pesan. Kamu masih bisa mengubah pilihan lewat tautan di atas.</p>
+        <button class="opt" type="button" data-go="-1" style="max-width:260px"><b>Pesan yang lain</b><small>Kembali ke semua kategori</small></button>`;
+    } else if (s.text){
+      stepEl.innerHTML = crumbs() + `<h3>${esc(s.q)}</h3><p class="hint">${esc(s.text)}</p>
+        <label for="note">${esc(s.k)}</label><textarea id="note">${esc(st.pick[s.k] || "")}</textarea>
+        <div style="margin-top:16px"><button class="btn" type="button" id="noteOk" style="background:var(--g);color:#fff">Lanjut</button></div>`;
+    } else {
+      stepEl.innerHTML = crumbs() + `<h3>${esc(s.q)}</h3><p class="hint">Langkah ${st.i + 1} dari ${f.steps.length}</p>
+        <div class="opts${s.big ? " big" : ""}">${s.o.map(o => `<button class="opt" type="button" data-v="${esc(o.v)}"><b>${esc(o.v)}</b>${o.s ? `<small>${esc(o.s)}</small>` : ""}${o.p ? `<span class="pr">${o.from ? "mulai " : ""}${rp(o.p)}</span>` : ""}</button>`).join("")}</div>`;
+    }
+  }
+  summary();
+}
+function summary(){
+  if (!st.cat){ sumList.innerHTML = `<div><dt>Kategori</dt><dd>Belum dipilih</dd></div>`; sumPrice.textContent = "Pilih dulu"; lock(true); return; }
+  const f = flows[st.cat];
+  sumList.innerHTML = `<div><dt>Kategori</dt><dd>${esc(st.cat)}</dd></div>` + f.steps.map(s => `<div><dt>${esc(s.k)}</dt><dd>${esc(st.pick[s.k] || (s.text ? "Opsional" : "Belum dipilih"))}</dd></div>`).join("");
+  let price = null, from = false;
+  f.steps.forEach(s => (s.o || []).forEach(o => { if (o.p && st.pick[s.k] === o.v){ price = o.p; from = !!o.from; } }));
+  sumPrice.textContent = price ? (from ? "mulai " : "") + rp(price) : f.from;
+  const done = st.i >= f.steps.length;
+  lock(!done);
+  if (done){
+    const lines = f.steps.filter(s => st.pick[s.k]).map(s => `${s.k}: ${st.pick[s.k]}`);
+    sumBtn.href = wa(`Halo Haflaverse, saya mau pesan ${st.cat}.\n${lines.join("\n")}`);
+  }
+}
+function lock(on){ sumBtn.setAttribute("aria-disabled", on); sumNote.textContent = on ? "Lengkapi pilihan di sebelah kiri dulu." : "Pesan akan terbuka di WhatsApp dengan pilihanmu sudah terisi."; }
+stepEl.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.cat){ st = {cat:b.dataset.cat, pick:{}, i:0}; }
+  else if (b.dataset.go !== undefined){ const g = +b.dataset.go; if (g < 0) st = {cat:null, pick:{}, i:0}; else st.i = g; }
+  else if (b.dataset.v){ st.pick[flows[st.cat].steps[st.i].k] = b.dataset.v; st.i++; }
+  else if (b.id === "noteOk"){ const v = document.getElementById("note").value.trim(); const k = flows[st.cat].steps[st.i].k; if (v) st.pick[k] = v; else delete st.pick[k]; st.i++; }
+  else return;
+  render();
+  if (innerWidth < 900) document.getElementById("katalog").scrollIntoView({block:"start"});
 });
-q.addEventListener("input", draw);
-draw();
-addEventListener("claude:export", e => e.detail.setRows("#items", items.map(i => ({Kategori:i.c, Blok:i.b, Materi:i.t, Keterangan:i.d, Harga:i.p}))));
+window.claude?.hot?.snapshot?.(() => st);
+const boot = d => { if (d && d.cat && flows[d.cat]) st = d; render(); };
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+addEventListener("claude:export", e => e.detail.setRows("#step", Object.entries(flows).map(([c, f]) => ({Kategori:c, Keterangan:f.d, Harga:f.from, Pilihan:f.steps.map(s => s.k).join(", ")}))));
 
 const faqs = [
   ["Materinya dikirim dalam bentuk apa?","Materi tutorial dikirim sebagai file web (HTML) yang bisa dibuka di HP atau laptop, plus versi Google Docs. Materi lain menyesuaikan, biasanya web interaktif atau file PPT."],
