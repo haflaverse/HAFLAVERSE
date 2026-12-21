@@ -105,7 +105,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px;white-space:nowrap}
 </style>
 <div class="stats">
   <div class="wrap">
-    <div><b id="stat-pesanan">41</b><span>pesanan sejauh ini</span></div>
+    <div><b id="stat-pesanan">42</b><span>pesanan sejauh ini</span></div>
     <div><b id="stat-ppt">18</b><span>PPT sudah dibuat</span></div>
     <div><b>6</b><span>layanan untuk mahasiswa</span></div>
     <div><b>100%</b><span>bahasa Indonesia, rapi dan jelas</span></div>
@@ -517,7 +517,7 @@ document.querySelectorAll("a.wa").forEach(a => a.href = wa(a.dataset.msg));
 <script>
 /* Angka statistik diambil otomatis dari tab "Publik" di sheet rekap penjualan */
 (function(){
-  var url='https://docs.google.com/spreadsheets/d/1dMHlMmW7eRZSEcRp-Pldz48wYVYaDTwXYZShq68eUQw/pub?gid=1138305567&single=true&output=csv';
+  var url='https://docs.google.com/spreadsheets/d/e/2PACX-1vRcraF-ufcHUQ1drqo6I9MPt83YzzlEpiF9MsLsq1bo0kVF07ClWvhhzxgbsfYNdipG2mOrGx0QMMmN/pub?gid=1138305567&single=true&output=csv';
   fetch(url+'&t='+Date.now()).then(function(r){return r.ok?r.text():Promise.reject()}).then(function(t){
     var row=t.trim().split(/\r?\n/)[1];if(!row)return;
     var v=row.split(',').map(function(x){return parseInt(x.replace(/"/g,''),10)});
